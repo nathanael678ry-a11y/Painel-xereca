@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>AERECA MODS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.png">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <!-- Auth Screen -->
+    <div class="auth-screen" id="authScreen">
+        <div class="auth-logo">🔥 AERECA</div>
+        <div class="auth-title">SouzzaMods</div>
+        <input type="text" class="auth-input" id="keyInput" placeholder="Enter Key" maxlength="6">
+        <button class="auth-btn" onclick="verifyKey()">UNLOCK</button>
+        <div class="auth-error" id="authError">❌ Invalid Key!</div>
+    </div>
+
+    <!-- Toggle Button -->
+    <button class="toggle-panel-btn" id="toggleBtn" onclick="togglePanel()">☰</button>
+
+    <!-- Floating Panel -->
+    <div class="floating-panel" id="panel">
+        <div class="panel-header" id="panelHeader">
+            <div class="panel-logo">🔥 AERECA - SouzzaMods</div>
+            <button class="panel-close" onclick="minimizePanel()">─</button>
+        </div>
+        
+        <div class="panel-info">
+            <div class="info-row">
+                <span class="info-label">User:</span>
+                <span class="info-value">SouzzaMods</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Time:</span>
+                <span class="info-value">LIFETIME</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">HWID:</span>
+                <span class="info-value">0000000</span>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab(0)">AIMBOT</button>
+            <button class="tab" onclick="switchTab(1)">ESP</button>
+            <button class="tab" onclick="switchTab(2)">MISC</button>
+        </div>
+        
+        <!-- AIMBOT Tab -->
+        <div class="tab-content active" id="tab0">
+            <div class="feature-item">
+                <div class="feature-name">
+                    <span>🎯</span>
+                    <span>AIMLOCK</span>
+                </div>
+                <div class="feature-toggle">
+                    <button class="toggle-btn enable" onclick="toggleFeature(this, 'aimlock')">TO APPLY</button>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-name">
+                    <span>🎯</span>
+                    <span>AIMBOT CABEÇA</span>
+                </div>
+                <div class="feature-toggle">
+                    <button class="toggle-btn enable" onclick="toggleFeature(this, 'aimbot_head')">TO APPLY</button>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-name">
+                    <span>🎯</span>
+                    <span>HS PESCOÇO</span>
+                </div>
+                <div class="feature-toggle">
+                    <button class="toggle-btn enable" onclick="toggleFeature(this, 'hs_neck')">TO APPLY</button>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-name">
+                    <span>🎯</span>
+                    <span>HS PEITO</span>
+                </div>
+                <div class="feature-toggle">
+                    <button class="toggle-btn enable" onclick="toggleFeature(this, 'hs_chest')">TO APPLY</button>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-name">
+                    <span>📐</span>
+                    <span>AIM FOV</span>
+                </div>
+                <div class="feature-toggle">
+                    <button class="toggle-btn enable" onclick="toggleFeature(this, 'aim_fov')">TO APPLY</button>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-name">
+                    <span>⚡</span>
+                    <span>PRECISION</span>
+                </div>
+                <div class="feature-toggle">
+                    <button class="toggle-btn enable" onclick="toggleFeature(this, 'precision')">TO APPLY</button>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-name">
+                    <span>🎲</span>
+                    <span>EASY HEAD</span>
+                </div>
+                <div class="feature-toggle">
+                    <button class="toggle-btn enable" onclick="toggleFeature(this, 'easy_head')">TO APPLY</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ESP Tab -->
+        <div class="tab-content" id="tab1">
+            <div class="feature-item">
+                <div class="feature-name">
+                    <span>📍</span>
+                    <span>ESP LINE</span>
+                </div>
+                <div class="feature-toggle">
+                    <button class="toggle-btn enable" onclick="toggleFeature(this, 'esp_line')">TO APPLY</button>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-name">
+                    <span>📦</span>
+                    <span>ESP BOX</span>
+                </div>
+                <div class="feature-toggle">
+                    <button class="toggle-btn enable" onclick="toggleFeature(this, 'esp_box')">TO APPLY</button>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-name">
+                    <span>💀</span>
+                    <span>ESP ESQUELETO</span>
+                </div>
+                <div class="feature-toggle">
+                    <button class="toggle-btn enable" onclick="toggleFeature(this, 'esp_skeleton')">TO APPLY</button>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-name">
+                    <span>📏</span>
+                    <span>ESP DISTANCE</span>
+                </div>
+                <div class="feature-toggle">
+                    <button class="toggle-btn enable" onclick="toggleFeature(this, 'esp_distance')">TO APPLY</button>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-name">
+                    <span>👤</span>
+                    <span>ESP NAME</span>
+                </div>
+                <div class="feature-toggle">
+                    <button class="toggle-btn enable" onclick="toggleFeature(this, 'esp_name')">TO APPLY</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- MISC Tab -->
+        <div class="tab-content" id="tab2">
+            <div class="feature-item">
+                <div class="feature-name">
+                    <span>🚫</span>
+                    <span>NO RECOIL</span>
+                </div>
+                <div class="feature-toggle">
+                    <button class="toggle-btn enable" onclick="toggleFeature(this, 'no_recoil')">TO APPLY</button>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-name">
+                    <span>🟡</span>
+                    <span>NO YELLOW</span>
+                </div>
+                <div class="feature-toggle">
+                    <button class="toggle-btn enable" onclick="toggleFeature(this, 'no_yellow')">TO APPLY</button>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-name">
+                    <span>📍</span>
+                    <span>LOCALIZATION</span>
+                </div>
+                <div class="feature-toggle">
+                    <button class="toggle-btn enable" onclick="toggleFeature(this, 'localization')">TO APPLY</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Inject Section -->
+        <div class="inject-section">
+            <button class="inject-btn" id="injectBtn" onclick="injectFeatures()">
+                💉 INJETAR FUNÇÕES
+            </button>
+        </div>
+    </div>
+
+    <!-- Status Message -->
+    <div class="status-message" id="statusMsg"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

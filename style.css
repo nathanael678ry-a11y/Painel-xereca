@@ -1,0 +1,378 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+    user-select: none;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Auth Screen */
+.auth-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #000 0%, #1a0000 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+.auth-screen.hidden {
+    display: none;
+}
+
+.auth-logo {
+    font-size: 48px;
+    font-weight: bold;
+    color: #ff0000;
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px #ff0000;
+}
+
+.auth-title {
+    font-size: 24px;
+    color: #ff0000;
+    margin-bottom: 30px;
+}
+
+.auth-input {
+    width: 280px;
+    padding: 15px;
+    background: rgba(255, 0, 0, 0.1);
+    border: 2px solid #ff0000;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.auth-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.auth-btn {
+    width: 280px;
+    padding: 15px;
+    background: #ff0000;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+}
+
+.auth-btn:active {
+    transform: scale(0.95);
+}
+
+.auth-error {
+    color: #ff0000;
+    margin-top: 10px;
+    display: none;
+}
+
+/* Floating Panel */
+.floating-panel {
+    position: fixed;
+    top: 50px;
+    right: 10px;
+    width: 350px;
+    max-width: 95vw;
+    background: rgba(0, 0, 0, 0.95);
+    border: 2px solid #ff0000;
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+    display: none;
+    flex-direction: column;
+    z-index: 9999;
+}
+
+.floating-panel.active {
+    display: flex;
+}
+
+/* Header */
+.panel-header {
+    background: linear-gradient(135deg, #ff0000, #cc0000);
+    padding: 15px;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: move;
+    touch-action: none;
+}
+
+.panel-logo {
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.panel-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.panel-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 15px;
+    background: rgba(255, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(255, 0, 0, 0.3);
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.info-label {
+    color: #aaa;
+}
+
+.info-value {
+    color: #ff0000;
+    font-weight: bold;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    background: rgba(20, 20, 20, 0.8);
+    border-bottom: 2px solid #ff0000;
+}
+
+.tab {
+    flex: 1;
+    padding: 12px 5px;
+    text-align: center;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-size: 13px;
+    transition: all 0.3s;
+}
+
+.tab.active {
+    background: #ff0000;
+    color: #fff;
+}
+
+/* Content */
+.tab-content {
+    display: none;
+    padding: 15px;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Feature Item */
+.feature-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 8px;
+    background: rgba(255, 0, 0, 0.05);
+    border: 1px solid rgba(255, 0, 0, 0.2);
+    border-radius: 6px;
+}
+
+.feature-name {
+    font-size: 13px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.feature-toggle {
+    display: flex;
+    gap: 5px;
+}
+
+.toggle-btn {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.toggle-btn.enable {
+    background: #ff0000;
+    color: #fff;
+}
+
+.toggle-btn.disable {
+    background: rgba(255, 255, 255, 0.1);
+    color: #aaa;
+}
+
+.toggle-btn.active {
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+/* Inject Button */
+.inject-section {
+    padding: 15px;
+    background: rgba(255, 0, 0, 0.1);
+    border-top: 2px solid #ff0000;
+}
+
+.inject-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #ff0000, #cc0000);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+    transition: all 0.3s;
+}
+
+.inject-btn:active {
+    transform: scale(0.95);
+}
+
+.inject-btn.injected {
+    background: linear-gradient(135deg, #00ff00, #00cc00);
+    box-shadow: 0 5px 15px rgba(0, 255, 0, 0.3);
+}
+
+.inject-btn:disabled {
+    opacity: 0.6;
+}
+
+/* Toggle Button (Minimize) */
+.toggle-panel-btn {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #ff0000, #cc0000);
+    border: 2px solid #fff;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(255, 0, 0, 0.5);
+    z-index: 9998;
+    display: none;
+}
+
+.toggle-panel-btn.active {
+    display: block;
+}
+
+/* Status Messages */
+.status-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px 40px;
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid #ff0000;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 16px;
+    z-index: 10001;
+    display: none;
+    text-align: center;
+    max-width: 80vw;
+}
+
+.status-message.show {
+    display: block;
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -60%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Scrollbar */
+.tab-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.tab-content::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.tab-content::-webkit-scrollbar-thumb {
+    background: #ff0000;
+    border-radius: 3px;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 400px) {
+    .floating-panel {
+        width: 95vw;
+        right: 2.5vw;
+    }
+    
+    .panel-logo {
+        font-size: 14px;
+    }
+    
+    .tab {
+        font-size: 11px;
+        padding: 10px 3px;
+    }
+    
+    .feature-name {
+        font-size: 12px;
+    }
+    
+    .toggle-btn {
+        font-size: 9px;
+        padding: 5px 8px;
+    }
+}
